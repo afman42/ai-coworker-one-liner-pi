@@ -4,6 +4,8 @@ ENTRY_TEXT = "My AI coworker never calls in sick — it just occasionally shows 
 
 
 def validate(text):
+    if text != text.strip():
+        raise ValueError("Text must not have leading or trailing whitespace")
     if any(char in text for char in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"):
         raise ValueError("Text must be a single line")
     if not text.endswith("."):
